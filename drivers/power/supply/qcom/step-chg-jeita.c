@@ -698,6 +698,7 @@ static int handle_step_chg_config(struct step_chg_info *chip)
 		fcc_ua = chip->step_chg_config->fcc_cfg[chip->step_index].value;
 		vote(chip->fcc_votable, STEP_CHG_VOTER, true, fcc_ua);
 	}
+	vote(chip->fcc_votable, STEP_CHG_VOTER, false, 0);
 
 	pr_debug("%s = %d Step-FCC = %duA taper-fcc: %d\n",
 		chip->step_chg_config->param.prop_name, pval.intval,
