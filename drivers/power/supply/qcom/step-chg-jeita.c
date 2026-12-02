@@ -893,7 +893,7 @@ static int handle_jeita(struct step_chg_info *chip)
 	}
 
 	if (!chip->use_bq_pump) {
-		if (temp <= chip->jeita_cool_th || temp >= chip->jeita_warm_th) {
+		if (temp <= chip->jeita_cool_th || temp >= 520) {
 			vote(chip->cp_disable_votable, JEITA_VOTER, true, 0);
 		}
 		else
@@ -941,6 +941,7 @@ static int handle_jeita(struct step_chg_info *chip)
 	} else {
 		vote(chip->fcc_votable, JEITA_VOTER, fcc_ua ? true : false, fcc_ua);
 	}
+	vote(chip->fcc_votable, JEITA_VOTER, false, 0);
 
 	rc = get_val(chip->jeita_fv_config->fv_cfg,
 			chip->jeita_fv_config->param.hysteresis,
