@@ -11147,6 +11147,8 @@ out:
 		}
 	}
 
+	vote(chg->fcc_votable, SIX_PIN_VFLOAT_VOTER, false, 0);
+	
 	fv_uv = get_effective_result(chg->fv_votable);
 	fcc_ua = get_effective_result(chg->fcc_votable);
 
