@@ -7,6 +7,7 @@ set -e
 
 export KBUILD_BUILD_USER="ardyy"
 export KBUILD_BUILD_HOST="alioth"
+export LOCALVERSION=""
 
 TOOLCHAIN_PATH=$HOME/proton-clang/proton-clang-20210522/bin
 GIT_COMMIT_ID=$(git rev-parse --short=8 HEAD)
