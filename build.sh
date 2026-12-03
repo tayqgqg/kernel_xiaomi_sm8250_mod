@@ -5,6 +5,9 @@
 # Ensure the script exits on error
 set -e
 
+export KBUILD_BUILD_USER="ardyy"
+export KBUILD_BUILD_HOST="alioth"
+
 TOOLCHAIN_PATH=$HOME/proton-clang/proton-clang-20210522/bin
 GIT_COMMIT_ID=$(git rev-parse --short=8 HEAD)
 TARGET_DEVICE=$1
@@ -165,7 +168,7 @@ git clone https://github.com/liyafe1997/AnyKernel3 -b kona --single-branch --dep
 
 # Add date to local version
 local_version_str="-perf"
-local_version_date_str="-FuXue-$(date +%Y%m%d)"
+local_version_date_str="-perf"
 
 DTS_SOURCE=arch/arm64/boot/dts/vendor/qcom
 
@@ -195,7 +198,7 @@ rm -rf out/
 make $MAKE_ARGS ${TARGET_DEVICE}_defconfig
 
 # Disable DEBUG_INFO to avoid gcc-objdump DWARF5 warning spam
-scripts/config --file out/.config -d DEBUG_INFO
+scripts/config --file out/.config -d DEBUG_INFO -d LOCALVERSION_AUTO
 
 if [ $KSU_ENABLE -eq 1 ]; then
     scripts/config --file out/.config \
